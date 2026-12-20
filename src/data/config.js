@@ -1,5 +1,8 @@
 export const config = {
   name: "Marcin Kleszcz",
+  siteUrl: "https://www.kleszcz.dev/",
+  // Meta description, link previews and structured data (keep in line with aboutBio)
+  description: "Marcin Kleszcz is a robotics software engineer with an M.Sc. in Autonomous Systems and experience in software development for robotics and embedded systems.",
   navLinks: ["About", "Experience", "Projects", "Skills", "Contact"],
   cvUrl: "/Marcin_Kleszcz_resume.pdf",
   linkedin: "https://linkedin.com/in/kleszcz-m",
