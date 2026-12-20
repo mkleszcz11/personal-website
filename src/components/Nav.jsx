@@ -105,7 +105,7 @@ export default function Nav({ toggleDark }) {
             aria-label="Toggle dark mode"
           >
             {/* Icon follows the `dark` class on <html> via CSS, not React state */}
-            <Sun size={18} className="hidden dark:inline" />
+            <Sun size={18} className="hidden dark:block" />
             <Moon size={18} className="dark:hidden" />
           </button>
 
