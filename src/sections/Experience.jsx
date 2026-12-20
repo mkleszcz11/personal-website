@@ -13,6 +13,7 @@ const HASH_TO_TAB = {
   'experience-extracurricular': 'courses',
 }
 const TAB_TO_HASH = Object.fromEntries(Object.entries(HASH_TO_TAB).map(([h, t]) => [t, h]))
+const TAB_DATA = { professional, education, courses }
 
 function TimelineEntry({ item, isCourse }) {
   return (
@@ -26,7 +27,7 @@ function TimelineEntry({ item, isCourse }) {
             border: '1px solid var(--color-border)',
           }}
         >
-          <img src={item.logo} alt="" className="w-full h-full object-contain p-1" />
+          <img src={item.logo} alt="" loading="lazy" className="w-full h-full object-contain p-1" />
         </div>
       ) : (
         <span
@@ -92,9 +93,6 @@ export default function Experience() {
     }, 150)
   }
 
-  const data =
-    activeTab === 'professional' ? professional : activeTab === 'education' ? education : courses
-
   return (
     <section id="experience" className="py-24 pt-32">
       <div className="max-w-6xl mx-auto px-6">
@@ -139,8 +137,13 @@ export default function Experience() {
             className="absolute left-7 top-2 bottom-0 w-px"
             style={{ backgroundColor: 'var(--color-border)' }}
           />
-          {data.map((item, i) => (
-            <TimelineEntry key={i} item={item} isCourse={activeTab === 'courses'} />
+          {/* Every tab is rendered so all entries are in the prerendered HTML; inactive ones are hidden */}
+          {TABS.map((tab) => (
+            <div key={tab.key} hidden={tab.key !== activeTab}>
+              {TAB_DATA[tab.key].map((item, i) => (
+                <TimelineEntry key={i} item={item} isCourse={tab.key === 'courses'} />
+              ))}
+            </div>
           ))}
         </div>
       </div>
