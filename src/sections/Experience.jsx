@@ -69,15 +69,15 @@ function TimelineEntry({ item, isCourse }) {
 }
 
 export default function Experience() {
-  const [activeTab, setActiveTab] = useState(() => {
-    const hash = window.location.hash.slice(1)
-    return HASH_TO_TAB[hash] ?? 'professional'
-  })
+  // Start on the default tab so prerendered and client markup match;
+  // a deep-link hash is applied right after hydration.
+  const [activeTab, setActiveTab] = useState('professional')
   const [fading, setFading] = useState(false)
 
   useEffect(() => {
-    const hash = window.location.hash.slice(1)
-    if (HASH_TO_TAB[hash]) {
+    const tab = HASH_TO_TAB[window.location.hash.slice(1)]
+    if (tab) {
+      setActiveTab(tab)
       document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' })
     }
   }, [])

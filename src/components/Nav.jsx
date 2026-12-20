@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Sun, Moon, Menu, X, FileDown } from 'lucide-react'
 import { config } from '../data/config'
 
-export default function Nav({ darkMode, toggleDark }) {
+export default function Nav({ toggleDark }) {
   const [activeSection, setActiveSection] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -104,7 +104,9 @@ export default function Nav({ darkMode, toggleDark }) {
             style={{ color: 'var(--color-text-secondary)', background: 'none', border: 'none', cursor: 'pointer' }}
             aria-label="Toggle dark mode"
           >
-            {darkMode ? <Sun size={18} /> : <Moon size={18} />}
+            {/* Icon follows the `dark` class on <html> via CSS, not React state */}
+            <Sun size={18} className="hidden dark:inline" />
+            <Moon size={18} className="dark:hidden" />
           </button>
 
           {/* Mobile hamburger */}

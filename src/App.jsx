@@ -8,11 +8,11 @@ import Skills from './sections/Skills'
 import Contact from './sections/Contact'
 
 function App() {
-  const [darkMode, setDarkMode] = useState(() => {
-    const stored = localStorage.getItem('darkMode')
-    if (stored !== null) return stored === 'true'
-    return window.matchMedia('(prefers-color-scheme: dark)').matches
-  })
+  // The inline script in index.html applies the theme class before first paint.
+  // Nothing rendered depends on this value, so prerendered and client markup match.
+  const [darkMode, setDarkMode] = useState(
+    () => typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+  )
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode)
@@ -23,7 +23,7 @@ function App() {
 
   return (
     <div style={{ backgroundColor: 'var(--color-background)', minHeight: '100vh' }}>
-      <Nav darkMode={darkMode} toggleDark={toggleDark} />
+      <Nav toggleDark={toggleDark} />
       <main>
         <About />
         <Experience />
