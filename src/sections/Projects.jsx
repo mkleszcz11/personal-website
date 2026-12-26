@@ -152,12 +152,13 @@ function ProjectCard({ project, isActive, onClick, lazy }) {
         boxShadow: isActive
           ? '0 0 0 1px var(--color-text-primary)'
           : hovered
-          ? '0 0 0 1px var(--color-text-secondary)'
+          ? '0 8px 24px rgba(0,0,0,0.13), 0 0 0 1px var(--color-text-secondary)'
           : 'none',
         backgroundColor: isActive ? 'var(--color-surface)' : 'var(--color-background)',
+        transform: hovered && !isActive ? 'translateY(-3px)' : 'translateY(0)',
       }}
     >
-      <div className="p-5 flex flex-col gap-4">
+      <div className="p-5 flex flex-col gap-4 h-full">
         <h3 className="font-semibold text-base" style={{ color: 'var(--color-text-primary)' }}>
           {project.title}
         </h3>
@@ -179,21 +180,26 @@ function ProjectCard({ project, isActive, onClick, lazy }) {
             lazy={lazy}
           />
         ))}
-        {project.isOther && (
-          <div className="flex items-center justify-center py-6">
-            <ChevronDown
-              size={22}
-              className="transition-transform duration-300"
-              style={{
-                color: 'var(--color-text-secondary)',
-                transform: isActive ? 'rotate(180deg)' : 'rotate(0deg)',
-              }}
-            />
-          </div>
-        )}
         <p className="text-sm leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
           {project.shortDescription}
         </p>
+        <div
+          className="flex items-center justify-center pt-1"
+          style={project.isOther ? undefined : { marginTop: 'auto' }}
+        >
+          <ChevronDown
+            size={18}
+            className="transition-transform duration-300"
+            style={{
+              color: 'var(--color-text-secondary)',
+              transform: isActive
+                ? 'rotate(180deg)'
+                : hovered
+                ? 'translateY(2px)'
+                : 'translateY(0)',
+            }}
+          />
+        </div>
       </div>
     </div>
   )
