@@ -214,7 +214,7 @@ export const otherProjects = [
     title: "Sound Mapping Robot",
     imageDir: "/images/projects/other/sound-mapping-robot",
     description:
-      "Built at the Bitehack hackathon in Cracow. The robot follows a set path, measures sound intensity at specific points, and plots the data as a noise pollution map - the concept was inspired by the way air pollution maps work. Chassis is 3D printed, with motors and microphones controlled by a Raspberry Pi.",
+      "Built at the Bitehack hackathon in Krakow. The robot follows a set path, measures sound intensity at specific points, and plots the data as a noise pollution map - the concept was inspired by the way air pollution maps work. Chassis is 3D printed, with motors and microphones controlled by a Raspberry Pi.",
   },
   {
     title: "Smart Plug",

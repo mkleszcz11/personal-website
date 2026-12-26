@@ -1,17 +1,26 @@
 export const professional = [
   {
+    title: "Robotics Integration Engineer",
+    company: "Trener Robotics",
+    location: "Trondheim, Norway",
+    dates: "Jun 2026 - Present",
+    logo: "/images/logos/logo_trener_robotics.jpeg",
+    description:
+      "Split deployment code into a shared baseline and thin per-site layers, so each new site reuses most of it. Integrating motion planning, vision, and device communication into robot cells across different vendors (UR, Fanuc, ABB). Proposed and implemented a custom HMI framework that lets partners adapt the platform to more sites and use cases.",
+  },
+  {
     title: "Robotics Software Engineer",
     company: "Meili Robots",
-    location: "Kgs. Lyngby, Denmark",
-    dates: "Oct 2023 - Present",
+    location: "Copenhagen, Denmark",
+    dates: "Oct 2023 - Nov 2025",
     logo: "/images/logos/logo_meili_robots.png",
     description:
-      "Developing ROS 2 software to integrate robots with the company's fleet management system. Full ownership of the microservice handling pathfinding, collision management, and mission-allocation optimisation across the robotic fleet. Backend development in Python and Django to extend fleet features including traffic control, mission planning, and new mission types. Used Gazebo to spawn and test multiple robots simultaneously for software validation. Stack includes Docker, PostgreSQL, OPC UA, and MQTT.",
+      "Developed ROS 2 software to integrate robots with the company's fleet management system. Owned the microservice handling pathfinding, collision management, and mission-allocation optimisation across the robotic fleet. Backend development in Python and Django to extend fleet features including traffic control, mission planning, and new mission types. Used Gazebo to spawn and test multiple robots simultaneously for software validation. Stack includes Docker, PostgreSQL, OPC UA, and MQTT.",
   },
   {
     title: "Embedded Software Developer",
     company: "Nordic Semiconductor",
-    location: "Cracow, Poland",
+    location: "Krakow, Poland",
     dates: "Sep 2022 - Aug 2023",
     logo: "/images/logos/logo_nordic_semiconductor.png",
     description:
@@ -20,7 +29,7 @@ export const professional = [
   {
     title: "Embedded Software Developer Intern",
     company: "Nordic Semiconductor",
-    location: "Cracow, Poland",
+    location: "Krakow, Poland",
     dates: "May 2022 - Aug 2022",
     logo: "/images/logos/logo_nordic_semiconductor.png",
     description:
@@ -63,7 +72,7 @@ export const education = [
     title: "BEng in Automatics and Robotics",
     company: "AGH University of Science and Technology",
     logo: "/images/logos/logo_agh.png",
-    location: "Cracow, Poland",
+    location: "Krakow, Poland",
     dates: "2019 - 2023",
     description:
       "Bachelor's degree covering control systems, automation, and robotics - including PLC programming, real-time systems, signal processing, embedded systems, and industrial automation. Active in hackathons, AZS (University Sports Association), and the Academic Sailing Club.",
