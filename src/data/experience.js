@@ -6,7 +6,7 @@ export const professional = [
     dates: "Jun 2026 - Present",
     logo: "/images/logos/logo_trener_robotics.jpeg",
     description:
-      "Split deployment code into a shared baseline and thin per-site layers, so each new site reuses most of it. Integrating motion planning, vision, and device communication into robot cells across different vendors (UR, Fanuc, ABB). Proposed and implemented a custom HMI framework that lets partners adapt the platform to more sites and use cases.",
+      "Making deployments faster and repeatable by changing how code is shared between sites. Integrating motion planning, vision, and device communication into robot cells across different vendors (UR, Fanuc, ABB). Proposed and implemented a custom HMI framework that lets partners adapt the platform to more sites and use cases.",
   },
   {
     title: "Robotics Software Engineer",
